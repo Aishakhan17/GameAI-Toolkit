@@ -15,6 +15,17 @@ public partial class AlgorithmData {
             }
         },
         {
+            "Sorting Algorithms",  new()
+            {
+                {"Bubble Sort", "/algorithms/sorting-algorithms/bubble-sort"},
+                {"Insertion Sort", "/algorithms/sorting-algorithms/insertion-sort"},
+                {"Selection Sort", "/algorithms/sorting-algorithms/selection-sort"},
+                {"Merge Sort", "/algorithms/sorting-algorithms/merge-sort"},
+                {"Quick Sort", "/algorithms/sorting-algorithms/quick-sort"},
+                
+            }
+        },
+        {
             "Search Algorithms", new()
             {
                 {"Monte Carlo Tree Search", "/algorithms/search-algorithms/mcts"},
