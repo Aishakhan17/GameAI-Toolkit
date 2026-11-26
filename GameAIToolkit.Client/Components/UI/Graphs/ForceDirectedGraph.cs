@@ -6,15 +6,16 @@ public partial class ForceDirectedGraph
 
     private Dictionary<string, Node> Nodes = new();
     private List<TreeEdge.Edge> Edges = new();
-    private bool ParseInput()
+    
+    private bool ParseInput(string raw)
     {
         Console.WriteLine("Parsing input");
         //bool value to track if raw input has been parsed successfully
-        var parsed = false;
+        var parsed = true;
         Nodes.Clear();
         Edges.Clear();
 
-        var lines = rawInput.Split(new[] {'\n', '\r'}, StringSplitOptions.RemoveEmptyEntries);
+        var lines = raw.Split(new[] {'\n', '\r'}, StringSplitOptions.RemoveEmptyEntries);
         var random = new Random(42);
 
         CreateNodesAndEdges(lines, random);

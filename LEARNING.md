@@ -18,6 +18,33 @@ I have now decided to not impose a blanket render mode and apply one page wise. 
 **Blazor Render Tree**
 Blazor creates its own virtual DOM using a virtual method named BuildRenderTree. It's a shadow representation known as the render tree and is how Blazor interacts with the DOM. No direct interaction. When you run other scripts that either interact with the DOM directly or work with their own copy of the DOM, you might end up with state mismatch on the screen. Only use outside scripts if an object does not interact with Blazor.You can still safely run outside scripts to interact with objects that Blazor knows about provided you follow guidelines (JSinterop and Element reference.)
 
+**Blazor Hot Reload**
+Applies changes to a running app without needing to restart server/application. Use dotnet watch to run app with hot reload. Ran into the following error:
+
+```
+System.IO.IOException: The configured user limit (128) on the number of inotify instances has been reached, or the per-process limit on the number of open file descriptors has been reached.
+```
+
+Linux apparently applies a limit (128) on how many files and directories the system can monitor at a time. dotnet watch or hot reload tracks all project files to inotify and uses up the limit.
+
+Have applied temporary fix to expand systems monitoring capacity
+
+```
+sudo sysctl -w fs.inotify.max_user_instances=8192
+sudo sysctl -w fs.inotify.max_user_watches=524288
+```
+
+Consider Optimizing?
+
+```
+For containerized environments (where config won't change for a lifetime of a container) or on build servers, the way to mitigate the issue is to set environment variable
+
+DOTNET_HOSTBUILDER__RELOADCONFIGONCHANGE=false
+
+This allows to continue using Host.CreateDefaultBuilder and prevents the service from creating unnecessary inotify instanced.
+```
+
+Found this answer on https://stackoverflow.com/questions/43469400/why-do-i-get-the-configured-user-limit-128-on-the-number-of-inotify-instances. Potentially look into adding Docker eventually and learn that as well? **STRETCH GOAL FOR LATER IMPLEMENT FUCKING RECORDING**
 **Blazor Components**
 Blazor components are .NET classes that represent a reusable piece of UI. Each component maintains its own state and specifies its own rendering logic, which can include rendering other components. Components specify event handlers for specific user interactions to update the component's state.
 After a component handles an event, Blazor renders the component and keeps track of what changed in the rendered output. Components don't render directly to the Document Object Model (DOM). They instead render to an in-memory representation of the DOM called a RenderTree so that Blazor can track the changes. Blazor compares the newly rendered output with the previous output to calculate a UI diff that it then applies efficiently to the DOM.
@@ -31,6 +58,7 @@ Classes nested inside a component's code block need to be instantiated manually 
 **Inheritance**
 So far, I have used direct instantiation by the parent component in the case of where there's a relationship. Otherwise, it can be instantiated in the on parameters set call where the child can build its own class.
 
+**Notes on recording execution trace and playback**
 **Snapshot vs Deltas:**
 As this is a visual debugger, decide the app should use snapshots or delta. Or both? Been reading on how Github works under the hood as the snapshots and deltas reminded me of VCS. Might make a seperate document for what I have learnt.
 
@@ -40,6 +68,14 @@ Still getting the hang of syntax, language is more verbose but have made some pr
 The render mode has been set to interactive auto, however there are some problems with interactivity when the app loads.dark mode toggle has a lag, menu options, buttons all have a lag. Probably because server side rendering while wasm and application are downloaded and cached in the browser? It becomes responsive after a few seconds. interactive client won't speed it up and interactive server won't do much either? This should not be happening.
 
 Lazy Loading will break dependency injection because you can't add services after the root provider has been built, which happens long before the dlls are ever loaded - https://blogs.u2u.be/peter/post/blazor-lazy-loading-and-dependency-injection?utm_source=dlvr.it&utm_medium=twitter
+
+Not using ASP.NET MVC because I am not trying to build another CRUD app. App needs lots of interactivity so cannot have server side rendering (SSR only implemented for basic pages (home, about etc)). Finding people mention blazor and MVC together. What's that about?
+
+## Language Specific
+
+List, Arrays, and Dictionary = Collection Types
+Generics = T (Generic Type Parameters)
+Records = C# special type to store data - Similar classes but made for data encapsulation. Records are immutable, can compare two objects based on what they contain.
 
 ## Bibliography
 

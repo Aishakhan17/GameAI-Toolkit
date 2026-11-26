@@ -1,0 +1,48 @@
+@page "/algorithms/sorting-algorithms/bubble-sort"
+@rendermode InteractiveWebAssembly
+
+@using System.Dynamic
+@using GameAIToolkit.Client.Components.Interface;
+@using GameAIToolkit.Client.Components.UI.Misc_Widgets;
+@layout PlaygroundLayout
+
+<div class="playground-body">
+    <section class="panel playground-widget">
+        <div class="graph-canvas">
+            <svg class="graph-svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid meet">
+
+            </svg>
+        </div>
+        <footer class="player">Player goes here</footer>
+    </section>
+    <aside class="right-rail">
+        <CodeWidget />
+
+        <InputWidget defaultInput = "10, 15, 7, 1, 6, 22, 41" OnSubmit="UpdateInput" OnReset="ResetInput"/>
+
+        <section class="panel panel--log">
+            <header class="panel__header">
+                <span class="panel__title">Log</span>
+            </header>
+            <div class="panel__body">This is where the logger goes</div>
+        </section>
+    </aside>
+</div>
+
+@code {
+    public void UpdateInput(string raw)
+    {
+        int[] parsedInput = ParseInput(raw);
+        var rec = new ListRecorder<ArrayState>();
+        SortingAlgorithms.BubbleSort(parsedInput, rec);
+    }   
+    private int[] ParseInput(string raw)
+    {
+        return [];
+    }
+    public void ResetInput()
+    {
+        
+    }
+
+}

@@ -1,0 +1,36 @@
+<section class="panel panel--inputs">
+    <header class="panel__header">
+        <span class="panel__title">Input</span>
+    </header>
+    <div class="panel__body">
+        <textarea @bind="rawInput" rows="5" class="textarea"
+                    disabled="@(!RendererInfo.IsInteractive)">
+        </textarea>
+    </div>
+    <footer class="panel__footer">
+        <button class="btn btn-primary" @onclick="Submit">Submit</button>
+        <button class="btn btn-secondary" @onclick="Reset">Reset</button>
+    </footer>
+</section>
+
+
+@code {
+    [Parameter] public string defaultInput {get; set;} = "";
+    [Parameter] public EventCallback<string> OnSubmit {get; set;}
+    [Parameter] public EventCallback<string> OnReset {get; set;}
+    public string rawInput = "";
+
+    protected override void OnInitialized() 
+    {
+        rawInput = defaultInput;
+    }
+    private async Task Submit() 
+    {
+        await OnSubmit.InvokeAsync(rawInput);
+    }
+    private async Task Reset()
+    {
+        rawInput = defaultInput;
+        await OnReset.InvokeAsync(rawInput);
+    }
+}

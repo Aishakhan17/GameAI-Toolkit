@@ -59,8 +59,7 @@
 	gap: 0.75rem;
 }
 
-.theme-toggle,
-.github-link {
+.theme-toggle {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -75,8 +74,7 @@
 	cursor: pointer;
 }
 
-.theme-toggle:hover,
-.github-link:hover {
+.theme-toggle:hover {
 	background: var(--surface-subtle, #eaf5f9);
 }
 
